@@ -23,7 +23,7 @@ namespace MovieDatabaseWinForms
         public FormMoreInfo(List<Movie> MovieList, ListBox listBox1)
         {
             InitializeComponent();
-            var result = wc.DownloadString($"http://www.omdbapi.com/?i={MovieList[listBox1.SelectedIndex].ID}&apikey=YOUR_OMDB_API_KEY&type=movie&page=1");
+            var result = wc.DownloadString($"http://www.omdbapi.com/?i={MovieList[listBox1.SelectedIndex].ID}&apikey={Program.OmdbApiKey}&type=movie&page=1");
             var data = JObject.Parse(result);
             labelTitle.Text = (string)data["Title"];
             labelRated.Text = (string)data["Rated"];

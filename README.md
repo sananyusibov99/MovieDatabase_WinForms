@@ -18,7 +18,7 @@ C#, Windows Forms, .NET Framework 4.6.1, Newtonsoft.Json, [OMDb API](https://www
 
 ## How to run
 
-1. Get a free key at [omdbapi.com](https://www.omdbapi.com/apikey.aspx) and put it in `Form1.cs` and `FormMoreInfo.cs`.
+1. Get a free key at [omdbapi.com](https://www.omdbapi.com/apikey.aspx) and save it in the `OMDB_API_KEY` environment variable, for example `setx OMDB_API_KEY your-key` (then restart Visual Studio).
 2. Open `MovieDatabaseWinForms.sln` in Visual Studio, restore NuGet packages and press F5.
 
 ## Status

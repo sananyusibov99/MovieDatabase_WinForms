@@ -29,10 +29,15 @@ namespace MovieDatabaseWinForms
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(Program.OmdbApiKey))
+            {
+                MessageBox.Show("Set the OMDB_API_KEY environment variable to your OMDb API key and restart the app.", "No API key");
+                return;
+            }
             if (rtxtName.Text != "")
             {
                 MovieList.Clear();
-                var result = wc.DownloadString($"http://www.omdbapi.com/?s={rtxtName.Text}&apikey=YOUR_OMDB_API_KEY&type=movie&page=1");
+                var result = wc.DownloadString($"http://www.omdbapi.com/?s={rtxtName.Text}&apikey={Program.OmdbApiKey}&type=movie&page=1");
                // object movie = JsonConvert.DeserializeObject(result) as JObject;
                 var data = JObject.Parse(result);
 
